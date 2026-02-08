@@ -1,9 +1,9 @@
-import express, { Request, Response } from 'express';
+import express from 'express';
+import router from './routes';
+
 
 const server = express();
 
-server.get("/", (req: Request, res: Response)=>{
-    return res.json({teste: 'teste'})
-})
+server.use(router);
 
 server.listen(3000);
