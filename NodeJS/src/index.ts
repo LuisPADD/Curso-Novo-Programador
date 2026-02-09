@@ -1,9 +1,18 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import router from './routes';
 
 
 const server = express();
 
-server.use(router);
+server.use(express.urlencoded({extended: true}))
+
+server.use(router)
+
+server.use((req: Request, res: Response)=>{
+    res.status(404);
+    res.json({error: "Route not found!"})
+}
+);
+
 
 server.listen(3000);
